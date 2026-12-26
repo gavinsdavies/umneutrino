@@ -2,28 +2,16 @@
 
 The official website for the UM Neutrino research group at the University of Mississippi's Department of Physics & Astronomy.
 
-🌐 **Live Site:** [https://www.umneutrino.com](https://www.umneutrino.com)
+🌐 **Live Site:** [https://umneutrino.org](https://umneutrino.org)
 
-## Technology Stack
+## Technology
 
-This website is built with:
+- [Jekyll](https://jekyllrb.com) 4.3, on Ruby 3.0 or later
+- [Bootstrap](https://getbootstrap.com) 5.3.3, vendored in `_sass/bootstrap`
+- [Leaflet](https://leafletjs.com) for the map on the People page
 
-- **[Jekyll](https://jekyllrb.com)** 4.3 - Static site generator
-- **[Bootstrap](https://getbootstrap.com)** 5.3.3 - CSS framework
-- **[Bootswatch](https://bootswatch.com)** (Darkly theme) - Bootstrap theme
-- **[Bootstrap Icons](https://icons.getbootstrap.com)** 1.11.2 - Icon library
-- **Ruby** 3.0+ - Required runtime
-
-### Jekyll Plugins
-
-- jekyll-feed - RSS feed generation
-- jekyll-seo-tag - SEO optimization
-- jekyll-sitemap - Sitemap generation
-- jekyll-paginate - Pagination support
-- jekyll-archives - Archive pages
-- jekyll-redirect-from - URL redirects
-- jekyll-last-modified-at - Last modified dates
-- liquid-c - Performance optimization
+Brand colours and type sizes are Sass variables at the top of
+`assets/css/main.scss`. The site's own components are in `_sass/site.scss`.
 
 ## Building Locally
 
@@ -84,49 +72,41 @@ clear `_site/` and `.jekyll-cache` before rebuilding.
 └── Gemfile          # Ruby dependencies
 ```
 
-## Content Management
+## Editing content
 
-### Adding Team Members
+| To change | Edit |
+|---|---|
+| People (current) | `_data/team_members.yml` |
+| Alumni | `_data/alumni_*.yml` |
+| Research groups and their tabs | `_data/groups.yml`, and one page each in `_pages/` |
+| Experiments | `_data/research.yml`, and one page each in `_pages/` |
+| Software and tutorials | `_data/software.yml` |
+| Papers | `_data/publist.yml` |
+| News | `_data/news.yml` |
+| Menu | `_includes/header.html` |
 
-Edit `_data/team_members.yml` or `_data/students.yml`:
+Each data file starts with a comment that lists its fields. Leave out anything
+you do not have: a missing photo, link or date is skipped, so there is no need
+for placeholders.
+
+To add a person:
 
 ```yaml
-- name: Dr. Example Person
-  photo: photo.jpg
-  info: Position Title
-  email: email@example.com
-  country: 🇺🇸
+- name: Example Person
+  position: Ph.D. student
+  role: grad          # faculty, postdoc, grad or undergrad
+  group: davies       # a key from groups.yml
+  dates: Since August 2026
   experiments:
-    - NOvA
     - DUNE
 ```
 
-### Adding Publications
+To add a group, add it to `_data/groups.yml`, give its faculty member the same
+`group` key, and copy one of the group pages, such as `_pages/quinn.md`.
 
-Edit `_data/publist.yml`:
-
-```yaml
-- title: "Paper Title"
-  authors: Author list
-  link:
-    url: https://doi.org/...
-    display: Journal Name
-  year: 2024
-  highlight: 1  # Set to 1 to feature on homepage
-```
-
-### Adding News Items
-
-Edit `_data/news.yml`. Dates are free-text strings (not parsed as real dates,
-so match the existing "Nth Month YYYY" style below rather than ISO format):
-
-```yaml
-- date: 16th July 2025
-  category: milestone  # or team, publication, award, event
-  title: "News item title here"
-  description: A sentence or two of detail.
-  link: https://example.com  # optional
-```
+The oscillation figure uses `assets/js/nuosclab-physics.js`, an unmodified copy
+of `web/physics.js` from [nuosclab](https://github.com/gavinsdavies/nuosclab).
+Replace the file to update it.
 
 ## Deployment
 

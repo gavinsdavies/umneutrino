@@ -1,0 +1,182 @@
+// Site components. Colours and type sizes come from assets/css/main.scss.
+
+$measure: 42rem; // longest comfortable line of prose
+
+a { text-underline-offset: .15em; text-decoration-thickness: 1px; }
+h1, h2, h3 { text-wrap: balance; }
+h2 { margin-top: 3rem; }
+main { padding-block: 2.5rem 4rem; }
+.prose > p, .prose > ul:not([class]) { max-width: $measure; }
+.muted { color: $ink-muted; }
+.lead-line { font-size: 1.125rem; max-width: $measure; }
+
+:focus-visible { outline: 2px solid $blue; outline-offset: 2px; }
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  &:focus { left: 1rem; top: 1rem; z-index: 10; background: #fff; padding: .5rem 1rem; }
+}
+
+// Header ---------------------------------------------------------------------
+
+.site-nav {
+  background: $navy;
+  --bs-navbar-color: #d5dde8;
+  --bs-navbar-hover-color: #fff;
+  --bs-navbar-active-color: #fff;
+  --bs-navbar-brand-color: #fff;
+  --bs-navbar-brand-hover-color: #fff;
+  --bs-navbar-toggler-border-color: #{rgba(#fff, .4)};
+
+  .navbar-brand { font-weight: 700; }
+  a { text-decoration: none; }
+  .nav-link[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
+  .navbar-toggler-icon { filter: invert(1); }
+  :focus-visible { outline-color: #fff; }
+}
+
+// Tabs: one page per tab, so each has its own address --------------------------
+
+.tabs {
+  display: flex;
+  position: relative;
+  gap: 1.75rem;
+  overflow-x: auto;
+  border-bottom: 1px solid $line;
+  margin-bottom: 2.5rem;
+
+  a {
+    flex: none;
+    padding: .5rem 0 .75rem;
+    border-bottom: 3px solid transparent;
+    color: $ink-muted;
+    text-decoration: none;
+  }
+  a:hover { color: $navy; border-color: $line; }
+  a[aria-current] { color: $navy; border-color: $crimson; }
+  a:focus-visible { outline-offset: -2px; }
+}
+
+// Home -----------------------------------------------------------------------
+
+.hero {
+  background: $navy;
+  color: #e3e9f1;
+  padding-block: 3.5rem;
+
+  h1 { color: #fff; font-size: 2.75rem; line-height: 1.12; margin-bottom: 1.25rem; }
+  .lead-line { margin-bottom: 1.75rem; }
+  .second-link { color: #fff; }
+}
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+
+// Lists ----------------------------------------------------------------------
+// One pattern for experiments, people, papers, news and software: text aligned
+// on the left, an optional picture, and a hairline between rows.
+
+.rows { list-style: none; padding: 0; margin: 1.25rem 0 0; }
+.rows > li { position: relative; padding-block: 1.25rem; border-top: 1px solid $line; }
+.rows > li:last-child { border-bottom: 1px solid $line; }
+.rows h2, .rows h3 { margin: 0 0 .25rem; font-size: $h3-font-size; }
+.rows p { margin: 0; max-width: $measure; }
+.rows p + p { margin-top: .25rem; }
+
+.row-date { display: grid; gap: .5rem 2rem; }
+.row-date time { color: $ink-muted; }
+@include media-breakpoint-up(md) {
+  .row-date { grid-template-columns: 10rem 1fr; }
+}
+.row-pic { display: flex; justify-content: space-between; gap: 1.5rem; }
+.row-pic img { flex: none; width: 150px; height: 110px; object-fit: contain; object-position: right top; }
+.row-pic .logo { height: 60px; align-self: center; object-position: right center; }
+
+// Section heading beside its list on wide screens.
+.split { margin-top: 2.5rem; }
+.split h2 { margin-top: 0; }
+.split .rows { margin-top: 0; }
+@include media-breakpoint-up(lg) {
+  .split { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; }
+}
+
+// The whole row is a target; the heading carries the link.
+.row-link:hover { background: #f5f7fa; }
+.row-link h2 a::after, .row-link h3 a::after { content: ""; position: absolute; inset: 0; }
+
+// People ---------------------------------------------------------------------
+
+.people { display: grid; gap: 1.75rem 2.5rem; grid-template-columns: repeat(auto-fill, minmax(#{"min(100%, 19rem)"}, 1fr)); list-style: none; padding: 0; margin: 1.25rem 0 0; }
+.people li { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid $line; padding-top: 1rem; }
+.people h3 { margin: 0; }
+.people p { margin: 0; }
+.people img { flex: none; width: 88px; height: 104px; object-fit: cover; object-position: center 20%; border-radius: $border-radius; }
+.links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+
+.lead-person { display: flex; gap: 1.75rem; align-items: center; margin-bottom: 2rem; }
+.lead-person img { flex: none; width: 128px; height: 152px; object-fit: cover; object-position: center 20%; border-radius: $border-radius; }
+.lead-person h1 { margin-bottom: .25rem; }
+.lead-person p { margin: 0 0 .25rem; }
+
+.table-scroll { overflow-x: auto; }
+.table-scroll th { white-space: nowrap; }
+
+.team-map { height: clamp(300px, 45vh, 440px); background: #0e1626; border-radius: $border-radius; margin-top: 1rem; }
+.map-dot { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 2px solid #fff; border-radius: 50%; color: #fff; font-size: .8rem; font-weight: 700; }
+.map-dot--current { background: #0f766e; }
+.map-dot--alumni { background: #b45309; }
+.map-key { display: flex; gap: 1.5rem; margin-top: .75rem; }
+.map-key span { display: inline-flex; align-items: center; gap: .5rem; }
+.map-key i { width: 14px; height: 14px; border-radius: 50%; }
+.map-popup { list-style: none; padding: 0; margin: .25rem 0 0; }
+
+// News filter ----------------------------------------------------------------
+
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.filters button { border: 1px solid $line; background: #fff; color: $ink; border-radius: $border-radius; padding: .375rem .875rem; }
+.filters button:hover { border-color: $ink-muted; }
+.filters button[aria-pressed="true"] { background: $navy; border-color: $navy; color: #fff; }
+
+// Oscillation figure (nuosclab) ------------------------------------------------
+
+.osc {
+  --nu: #0284c7;
+  --nubar: #{$crimson};
+  --grid: #{$line};
+  --text: #{$ink-muted};
+  --surface: #ffffff;
+  margin: 0;
+
+  svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  text { fill: var(--text); font-size: 13px; }
+  .osc-title { font-weight: 600; margin-bottom: .5rem; }
+  .osc-key { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+  .osc-key span::before { content: ""; display: inline-block; width: 18px; height: 3px; margin-right: .5rem; vertical-align: middle; background: var(--c); }
+  .osc-control { display: grid; grid-template-columns: auto 1fr 3.5rem; gap: 1rem; align-items: center; margin-top: .75rem; }
+  .osc-control output { text-align: right; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; height: 1.5rem; accent-color: var(--nu); }
+  figcaption { font-size: .875rem; margin-top: .75rem; color: var(--text); }
+}
+.hero .osc { --nu: #38a3e8; --nubar: #f0586b; --grid: #2a3d5e; --text: #c3cedc; --surface: #{$navy}; }
+.hero .osc a { color: #fff; }
+
+// Footer ---------------------------------------------------------------------
+
+.site-footer { border-top: 1px solid $line; padding-block: 2rem; font-size: .875rem; }
+.site-footer p { margin: 0; }
+.site-footer img { height: 40px; width: auto; }
+.footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 3rem; }
+.footer-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+
+@include media-breakpoint-down(md) {
+  main { padding-block: 1.75rem 3rem; }
+  h2 { margin-top: 2.25rem; }
+  .hero { padding-block: 2rem; h1 { font-size: 2rem; } }
+  .lead-person { align-items: flex-start; gap: 1rem; img { width: 88px; height: 104px; } }
+  .row-pic img { width: 96px; height: 80px; }
+  .osc text { font-size: 20px; } // the drawing shrinks with the screen, the labels should not
+}
+
+// Four tabs fit a phone without scrolling if "group" is only read aloud.
+@include media-breakpoint-down(sm) {
+  .tab-suffix { @include visually-hidden(); }
+}

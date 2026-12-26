@@ -1,0 +1,12 @@
+{%- assign m = include.member -%}
+{%- if m.email or m.profile or m.website or m.inspire or m.orcid or m.arxiv or m.github -%}
+<p class="links">
+{%- if m.email %}<a href="mailto:{{ m.email }}">Email</a>{% endif -%}
+{%- if m.profile %}<a href="{{ m.profile }}">Profile</a>{% endif -%}
+{%- if m.website %}<a href="{{ m.website }}">Group site</a>{% endif -%}
+{%- if m.inspire %}<a href="{{ m.inspire }}">INSPIRE</a>{% endif -%}
+{%- if m.orcid %}<a href="{{ m.orcid }}">ORCID</a>{% endif -%}
+{%- if m.arxiv %}<a href="{{ m.arxiv }}">arXiv</a>{% endif -%}
+{%- if m.github %}<a href="{{ m.github }}">GitHub</a>{% endif -%}
+</p>
+{%- endif -%}

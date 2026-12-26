@@ -1,62 +1,22 @@
 ---
-title: "UM Neutrino - Publications"
-layout: gridlay
-excerpt: "UM Neutrino -- Publications."
+title: Publications
+layout: page
+description: Selected neutrino publications from the University of Mississippi.
 permalink: /publications/
 ---
-
-
 # Publications
 
-## Group highlights
+Selected papers. The full list is on [INSPIRE](https://inspirehep.net/authors/1068224).
 
-**At the end of this page, you can find the [full list of publications](#full-list-of-publications). All papers are also available on [inspireHEP](https://inspirehep.net/authors/1068224).**
-
-{% assign number_printed = 0 %}
-{% for publi in site.data.publist %}
-
-{% assign even_odd = number_printed | modulo: 2 %}
-{% if publi.highlight == 1 %}
-
-{% if even_odd == 0 %}
-<div class="row">
-{% endif %}
-
-<div class="card pub-card clearfix" >
-  <span class="pubtit">{{ publi.title }}</span>
-  <img src="{{ site.url }}{{ site.baseurl }}/assets/images/pubpic/{{ publi.image }}" alt="Figure from &quot;{{ publi.title }}&quot;" class="card-image"/>
-  <div class="card-content">
-  <p>{{ publi.description }}</p>
-  <p><em>{{ publi.authors }}</em></p>
-  <p><strong><a href="{{ publi.link.url }}">{{ publi.link.display }}</a></strong></p>
-  <p class="text-danger"><strong> {{ publi.news1 }}</strong></p>
-  <p> {{ publi.news2 }}</p>
-  </div>
-
+<ul class="rows">
+{%- for p in site.data.publist %}
+<li class="row-pic">
+<div>
+<h2><a href="{{ p.link.url }}">{{ p.title }}</a></h2>
+<p>{{ p.authors }}, {{ p.link.display }}</p>
+{% if p.description %}<p class="muted">{{ p.description }}</p>{% endif %}
 </div>
-
-{% assign number_printed = number_printed | plus: 1 %}
-
-{% if even_odd == 1 %}
-</div>
-{% endif %}
-
-{% endif %}
-{% endfor %}
-
-{% assign even_odd = number_printed | modulo: 2 %}
-{% if even_odd == 1 %}
-</div>
-{% endif %}
-
-<p> &nbsp; </p>
-
-
-## Full List of publications
-
-{% for publi in site.data.publist %}
-
-  {{ publi.title }} <br />
-  <em>{{ publi.authors }} </em><br /><a href="{{ publi.link.url }}">{{ publi.link.display }}</a>
-
-{% endfor %}
+{% if p.image %}<img src="{{ '/assets/images/pubpic/' | append: p.image | relative_url }}" alt="">{% endif %}
+</li>
+{%- endfor %}
+</ul>

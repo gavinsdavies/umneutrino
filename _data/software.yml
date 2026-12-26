@@ -1,0 +1,46 @@
+# Software and tutorials page. Public repositories only.
+- section: Oscillation physics
+  items:
+    - name: nuosclab
+      url: https://gavinsdavies.github.io/nuosclab/
+      text: Change the oscillation parameters or add non-standard interactions and see the effect at NOvA, DUNE or T2K. Runs in the browser and as a Python package.
+      links:
+        - {name: Source, url: "https://github.com/gavinsdavies/nuosclab"}
+        - {name: Cite, url: "https://doi.org/10.5281/zenodo.21919616"}
+
+- section: DUNE and Phlex
+  intro: DUNE is moving its simulation and reconstruction from the art framework to Phlex. Gavin Davies is DUNE's global software technical lead.
+  items:
+    - name: DUNE Phlex Project
+      url: https://dune.github.io/dune-phlex-project/
+      text: Workflows, conventions, milestones and tutorials for the move to Phlex, in one place.
+      links:
+        - {name: Source, url: "https://github.com/DUNE/dune-phlex-project"}
+    - name: art-to-phlex-agents
+      url: https://github.com/DUNE/art-to-phlex-agents
+      text: An experimental kit that lets an AI coding agent prepare one art module at a time for Phlex, with tests that compare its output before and after.
+    - name: Phlex first steps
+      url: https://github.com/gavinsdavies/phlex-first-steps
+      text: Two hands-on notebooks written for the October 2026 DUNE workshop at IISc Bengaluru.
+
+- section: EMPHATIC
+  items:
+    - name: emphaticsoft
+      url: https://github.com/EMPHATICSoft/emphaticsoft
+      text: The experiment's simulation, calibration and reconstruction code. Our group helps develop and maintain it.
+
+- section: Tutorials for students
+  intro: Notebooks from the EPIC Summer School, supported by the Mississippi EPSCoR Scientific Hub (MESH). They start from no programming experience and build up to a neutrino oscillation analysis with nuosclab.
+  items:
+    - name: Python and Jupyter
+      url: https://github.com/mesh-collab/epic-curriculum/blob/main/notebooks/00_python_and_jupyter_intro.ipynb
+      text: Core Python, first histograms, and a data cut with pandas.
+    - name: Neutrino oscillation spectra
+      url: https://github.com/mesh-collab/epic-curriculum/blob/main/notebooks/neutrino_part1_oscillation_spectra.ipynb
+      text: Compare near and far detector spectra and find the oscillation dip.
+    - name: Oscillation parameter explorer
+      url: https://github.com/mesh-collab/epic-curriculum/blob/main/notebooks/neutrino_part2_parameter_explorer.ipynb
+      text: Change the parameters and see how the dip responds.
+    - name: New physics with non-standard interactions
+      url: https://github.com/mesh-collab/epic-curriculum/blob/main/notebooks/neutrino_bonus_nsi_explorer.ipynb
+      text: An extension for students who finish early.

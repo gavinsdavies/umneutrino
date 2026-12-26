@@ -1,25 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-
-  {% include head.html %}
-
-  <body>
-
-    {% include header.html %}
-
-    <div class="container-fluid">
-      <div class="row">
-        <div id="textid" class="col-sm-12">
-            {{ content }}
-            <a href="{{ site.url }}{{ site.baseurl }}/research" class="btn btn-primary">Back to Research overview</a>
-        </div>
-        
-      </div>
-    </div>
-
-    {% include footer.html %}
-    <script src="{{ site.baseurl }}/assets/js/components.js"></script>
-
-  </body>
-
-</html>
+---
+layout: page
+---
+{%- assign exp = site.data.research | where: "name", page.experiment | first -%}
+{%- assign people = site.data.team_members | where_exp: "m", "m.experiments contains page.experiment" -%}
+<div class="lead-person">
+<div>
+<h1>{{ exp.name }}</h1>
+<p class="muted">{{ exp.fullname }}</p>
+<p><a href="{{ exp.url }}">{{ exp.website }}</a></p>
+</div>
+</div>
+{{ content }}
+<h2>Who works on {{ exp.name }}</h2>
+<p>{% for m in people %}{{ m.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>

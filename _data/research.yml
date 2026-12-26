@@ -1,24 +1,28 @@
-- name: NOvA
-  fullname: The NuMI Off-axis electron neutrino Appearance experiment
-  blurb: ...uses the world's most powerful neutrino beam to reveal the secrets of the neutrino and its role in the universe.
-  url: https://novaexperiment.fnal.gov
-  website: novaexperiment.fnal.gov
-  photo: NOvA.png
-  link: nova
-
-
 - name: DUNE
-  fullname: The Deep Underground Neutrino Experiment
-  blurb: ...is a leading-edge, international experiment for neutrino science and proton decay studies.
+  fullname: Deep Underground Neutrino Experiment
+  blurb: A neutrino beam from Fermilab to detectors nearly a mile underground in South Dakota, built to measure the neutrino mass ordering and search for CP violation.
   url: https://dunescience.org
   website: dunescience.org
   photo: DUNE.png
-  link: dune
+  page: /research/dune/
+
+- name: NOvA
+  fullname: NuMI Off-Axis Electron Neutrino Appearance
+  blurb: Neutrino and antineutrino oscillations measured between detectors in Illinois and Minnesota, with more than ten years of data.
+  url: https://novaexperiment.fnal.gov
+  website: novaexperiment.fnal.gov
+  photo: NOvA.png
+  page: /research/nova/
 
 - name: EMPHATIC
   fullname: Experiment to Measure the Production of Hadrons At a Testbeam In Chicagoland
-  blurb: ...is a testbeam experiment at Fermilab that studies hadron production from particle beams on target, informing neutrino flux predictions.
+  blurb: Hadron-production measurements at Fermilab that reduce the uncertainty on neutrino beams.
   url: https://emphatic.fnal.gov
   website: emphatic.fnal.gov
   photo: EMPHATIC.png
-  link: emphatic
+  page: /research/emphatic/
+
+- name: IceCube
+  fullname: IceCube Neutrino Observatory
+  blurb: A detector in the ice at the South Pole. Its DeepCore and Upgrade sections measure oscillations of neutrinos made in the atmosphere.
+  page: /research/deholton/

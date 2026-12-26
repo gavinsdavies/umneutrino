@@ -1,15 +1,11 @@
 ---
-title: "UM Neutrino - Talks"
-layout: talks
-excerpt: "UM Neutrino -- Talks"
+title: Talks
+layout: page
+# TODO(Gavin): no talks listed yet. The page keeps its address but is not in the
+# menu or sitemap. Add talks, then remove `sitemap: false` and link it in header.html.
+sitemap: false
 permalink: /talks/
 ---
+# Talks
 
-# Talks: Conference presentations
-
-Page under construction -- talks list coming soon.
-
-<!-- TODO(Gavin): add a talks/conference image at assets/images/talkpic.png
-     and restore an ![](...) tag pointing at it here. -->
-
-
+There are no talks listed here yet. See our [publications]({{ '/publications/' | relative_url }}).

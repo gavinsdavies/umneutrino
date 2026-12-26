@@ -1,34 +1,17 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="{{ site.url }}{{ site.baseurl }}/">
-		{% if page.custom_title_enabled %}
-		  {{ page.custom_title_value }}
-	  	{% else %}
-		  UM Neutrino
-	  	{% endif %}</a>
-	<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
-		<span class="navbar-toggler-icon"></span>
-	</button>
-	<div class="collapse navbar-collapse" id="navbarCollapse">
-	  <ul class="navbar-nav ms-auto">
-		<li class="nav-item"><a class="nav-link active" aria-current="page" href="{{ site.url }}{{ site.baseurl }}/">Home</a></li>
-		<li class="nav-item"><a class="nav-link" href="{{ site.url }}{{ site.baseurl }}/team">Team</a></li>
-		<li class="nav-item dropdown">
-			<a class="nav-link dropdown-toggle" href="{{ site.url }}{{ site.baseurl }}/research">Research</a>
-			<div class="dropdown-menu">
-				{% for experiment in site.data.research %}
-					<a href="{{ site.url }}{{ site.baseurl }}/research/{{ experiment.link }}" class="dropdown-item">{{ experiment.name }}</a>
-				{% endfor %}
-			</div>
-		</li>
-		<li class="nav-item"><a class="nav-link" href="{{ site.url }}{{ site.baseurl }}/publications">Publications</a></li>
-		<li class="nav-item"><a class="nav-link" href="{{ site.url }}{{ site.baseurl }}/talks">Talks</a></li>
-		<li class="nav-item"><a class="nav-link" href="{{ site.url }}{{ site.baseurl }}/outreach">Outreach</a></li>
-		<li class="nav-item"><a class="nav-link" href="{{ site.url }}{{ site.baseurl }}/vacancies">Vacancies</a></li>
-		<li class="nav-item"><a class="nav-link" href="{{ site.url }}{{ site.baseurl }}/pictures">(Pics)</a></li>
-	  </ul>
-	</div>
+{%- assign nav = "Research:/research/,People:/team/,Software:/software/,Publications:/publications/,Outreach:/outreach/,News:/allnews.html,Join us:/vacancies" | split: "," -%}
+<nav class="navbar navbar-expand-lg site-nav" aria-label="Main">
+  <div class="container">
+    <a class="navbar-brand" href="{{ '/' | relative_url }}">UM Neutrino</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="main-nav">
+      <ul class="navbar-nav ms-auto">
+        {%- for item in nav %}
+        {%- assign parts = item | split: ":" %}
+        <li class="nav-item"><a class="nav-link" href="{{ parts[1] | relative_url }}"{% if page.url contains parts[1] %} aria-current="page"{% endif %}>{{ parts[0] }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
   </div>
 </nav>
-<!-- .dropdown/.dropdown-menu hover behavior is styled in _sass/enhancements.scss
-     (moved out of an inline <style> block here during the A7 review pass). -->

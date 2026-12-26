@@ -1,18 +1,20 @@
 ---
-title: "UM Neutrino - Research"
-layout: research
-excerpt: "UM Neutrino -- Research"
+title: Research
+layout: page
+section: research
+description: The neutrino experiments our groups work on.
 permalink: /research/
 ---
+# Experiments
 
-# Research
-
-Page under construction -- more detail coming soon.
-<!-- TODO(Gavin): "TMS Kalman Filter, TMS GitHub CI, TMS chargeID" was a raw
-     scratch note left in production; turn these into real research
-     descriptions (or remove) once ready. -->
-<!-- TODO(Gavin): add a research overview image (see dune.md's
-     assets/images/respic/DUNE_overview.jpg for the convention) and restore
-     an ![](...) tag pointing at assets/images/respic/<name>.jpg here. -->
-
-
+<ul class="rows">
+{%- for e in site.data.research %}
+<li class="row-pic row-link">
+<div>
+<h2><a href="{{ e.page | relative_url }}">{{ e.name }}</a></h2>
+<p>{{ e.blurb }}</p>
+</div>
+{% if e.photo %}<img class="logo" src="{{ '/assets/images/logopic/' | append: e.photo | relative_url }}" alt="">{% endif %}
+</li>
+{%- endfor %}
+</ul>

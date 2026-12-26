@@ -1,45 +1,35 @@
 ---
-title: "UM Neutrino - Outreach"
-layout: textlay
-excerpt: "UM Neutrino -- Outreach"
+title: Outreach
+layout: page
+description: Physics outreach by the neutrino groups at the University of Mississippi.
 permalink: /outreach/
 ---
-
 # Outreach
 
-<!-- TODO(Gavin): please validate/edit the blurbs below -- drafted from CV entries,
-     dates and one-line descriptions may need correcting or expanding. -->
-
-We enjoy sharing neutrino physics and particle physics computing with students and the
-public around Oxford, Mississippi and beyond.
+<!-- TODO(Gavin): events below were drafted from CV entries. Please check them. -->
 
 ## EPIC Summer School
 
-**EPIC (Exploring particle Physics Integrated with Computing) Summer School** &mdash;
-July 13&ndash;17, 2026, University of Mississippi
+EPIC (Exploring particle Physics Integrated with Computing) is a week-long school for high school and undergraduate students, supported by the Mississippi EPSCoR Scientific Hub (MESH). The first was held at the University of Mississippi on July 13–17, 2026. Gavin Davies coordinated recruitment, curriculum and student mentoring.
 
-A week-long training programme introducing high school and undergraduate participants
-to particle physics and scientific computing, supported by the Mississippi EPSCoR
-Scientific Hub (MESH). Dr. Davies coordinated recruitment, curriculum development, and
-student mentorship.
+[School website](https://olemiss-physics.github.io/epic-summer-2026/)
+{: .mb-1}
 
-- School website: [olemiss-physics.github.io/epic-summer-2026](https://olemiss-physics.github.io/epic-summer-2026/)
-- Site repository: [github.com/olemiss-physics/epic-summer-2026](https://github.com/olemiss-physics/epic-summer-2026)
-- Curriculum notebooks: [github.com/gavinsdavies/MESH](https://github.com/gavinsdavies/MESH)
-
-![]({{ site.url }}{{ site.baseurl }}/assets/images/logopic/MESH.png){: style="width: 25%; float: right; margin: 0px 0px 10px 20px"}
-
-<!-- TODO(Gavin): swap in event photos once available; see /pictures/#epic -->
+[Notebooks and tutorials]({{ '/software/' | relative_url }}#tutorials-for-students)
 
 ## Events
 
-- **Mississippi Region VII Science Fair**, Judge (2025)
-- **Dept. of Physics & Astronomy Astronomy Art Contest**, Judge (2024, 2025)
-- **University of Mississippi Academic Quiz Tournament**, Judge (2020, 2021, 2023, 2024)
-- **UM Spooky Physics**, Annual Halloween participant running the "Mr. Freeze" liquid-nitrogen demo (2022 - present)
-- **Graduate Fair Informational Tables**, Dept. of Physics & Astronomy representative (various, 2021 - present)
-- **8th Annual Mississippi FIRST Tech Challenge Robotics Championship**, Judge (Feb. 2020)
-- **Oxford Science Cafe**, Quizmaster during the COVID-19 pandemic (2020)
-
-<!-- TODO(Gavin): add a one-line "what happened" blurb for each event above once
-     validated -- currently just role + date, pulled from the CV. -->
+<div class="table-scroll" markdown="0">
+<table class="table">
+<thead><tr><th>Event</th><th>Our role</th><th>Years</th></tr></thead>
+<tbody>
+<tr><td>UM Spooky Physics</td><td>Liquid-nitrogen demonstration</td><td>2022 to present</td></tr>
+<tr><td>Graduate fairs</td><td>Department representative</td><td>2021 to present</td></tr>
+<tr><td>Mississippi Region VII Science Fair</td><td>Judge</td><td>2025</td></tr>
+<tr><td>Physics and Astronomy Art Contest</td><td>Judge</td><td>2024, 2025</td></tr>
+<tr><td>UM Academic Quiz Tournament</td><td>Judge</td><td>2020, 2021, 2023, 2024</td></tr>
+<tr><td>Mississippi FIRST Tech Challenge</td><td>Judge</td><td>2020</td></tr>
+<tr><td>Oxford Science Cafe</td><td>Quizmaster</td><td>2020</td></tr>
+</tbody>
+</table>
+</div>

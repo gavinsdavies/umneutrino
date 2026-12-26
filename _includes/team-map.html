@@ -1,6 +1,5 @@
-<!-- Global Reach section: origin stats, flag strip, and Leaflet world map.
-     Styling lives in _sass/enhancements.scss under "Team Page: Global Reach".
-     Leaflet 1.9.4 is pinned with SRI hashes computed from the unpkg assets. -->
+<!-- Map of home countries, drawn with Leaflet 1.9.4 (pinned, with SRI hashes).
+     People appear on it when their record has `coordinates`. -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"
       crossorigin="anonymous" />
@@ -8,63 +7,19 @@
         integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"
         crossorigin="anonymous"></script>
 
-{%- assign um_everyone = site.data.team_members | concat: site.data.students | concat: site.data.alumni_members | concat: site.data.alumni_msc | concat: site.data.alumni_bsc -%}
-{%- assign um_current_names = site.data.team_members | concat: site.data.students | map: "name" | uniq -%}
-{%- assign um_alumni_names = site.data.alumni_members | concat: site.data.alumni_msc | concat: site.data.alumni_bsc | map: "name" | uniq -%}
-{%- assign um_country_blob = "" -%}
-{%- assign um_flag_blob = "" -%}
-{%- for member in um_everyone -%}
-  {%- for coord in member.coordinates -%}
-    {%- assign um_country_blob = um_country_blob | append: coord.name | append: "|" -%}
-  {%- endfor -%}
-  {%- if member.country -%}
-    {%- assign um_flag_blob = um_flag_blob | append: member.country | append: " " -%}
-  {%- endif -%}
-{%- endfor -%}
-{%- assign um_countries = um_country_blob | split: "|" | uniq -%}
-{%- assign um_flags = um_flag_blob | split: " " | uniq -%}
-
-<!-- Markup below stays flat (under 4 spaces of indentation) because this
-     include renders inside a markdown page and kramdown would otherwise
-     turn indented HTML lines into literal code blocks. -->
-<section class="um-global-reach" id="global-reach">
-<p class="um-section__kicker">Global reach</p>
-<h2>A Team from Around the World</h2>
-<p class="um-reach-lede">UM Neutrino brings researchers to Oxford, Mississippi from across the globe. The map shows the home countries of our current members and alumni.</p>
-<!-- The stat and footer wrappers are <p> elements (spans only inside) so
-     kramdown does not inject its own <p> tags and break the flex layout. -->
-<div class="um-reach-stats">
-<p class="um-reach-stat"><span class="um-reach-stat__num">{{ um_current_names | size }}</span> <span class="um-reach-stat__label">Current members</span></p>
-<p class="um-reach-stat"><span class="um-reach-stat__num">{{ um_alumni_names | size }}</span> <span class="um-reach-stat__label">Alumni</span></p>
-<p class="um-reach-stat"><span class="um-reach-stat__num">{{ um_countries | size }}</span> <span class="um-reach-stat__label">Countries represented</span></p>
-</div>
-<p class="um-reach-flags" aria-hidden="true">
-{%- for flag in um_flags -%}
-{%- unless flag == "🏳️" or flag == "" -%}<span>{{ flag }}</span>{%- endunless -%}
-{%- endfor -%}
-</p>
-<div class="um-map-card" id="um-map-card">
-<div id="team-map" class="um-map-canvas" role="region" aria-label="World map of team member home countries"></div>
-<p class="um-map-footer"><span class="um-map-key"><span class="um-map-key__dot um-map-key__dot--current"></span>Current members</span> <span class="um-map-key"><span class="um-map-key__dot um-map-key__dot--alumni"></span>Alumni</span> <span class="um-map-footer__note">Numbered markers group members who share a home country.</span></p>
-</div>
-<p class="um-map-empty" id="um-map-empty" hidden>Member home countries will appear here as profiles are updated.</p>
-</section>
+<h2 id="global-reach">Where we come from</h2>
+<p>Home countries of Davies group members and alumni. Select a marker to see who.</p>
+<div id="team-map" class="team-map" role="region" aria-label="World map of home countries"></div>
+<p class="map-key"><span><i class="map-dot--current"></i>Current members</span><span><i class="map-dot--alumni"></i>Alumni only</span></p>
 
 <script>
 (function () {
-  // One entry per member per home location, emitted from the five data files.
+  // One entry per member per home location, emitted from the data files.
   // Members with an empty coordinates list simply contribute no entries.
   var teamLocations = [
     {%- for member in site.data.team_members -%}
-      {%- assign um_role = member.info | split: ";" | first | split: "," | first | strip -%}
       {%- for coord in member.coordinates %}
-    { lat: {{ coord.lat }}, lng: {{ coord.lng }}, name: {{ member.name | jsonify }}, country: {{ coord.name | jsonify }}, role: {{ um_role | jsonify }}, current: true },
-      {%- endfor -%}
-    {%- endfor -%}
-    {%- for member in site.data.students -%}
-      {%- assign um_role = member.info | split: ";" | first | split: "," | first | strip -%}
-      {%- for coord in member.coordinates %}
-    { lat: {{ coord.lat }}, lng: {{ coord.lng }}, name: {{ member.name | jsonify }}, country: {{ coord.name | jsonify }}, role: {{ um_role | jsonify }}, current: true },
+    { lat: {{ coord.lat }}, lng: {{ coord.lng }}, name: {{ member.name | jsonify }}, country: {{ coord.name | jsonify }}, role: {{ member.position | jsonify }}, current: true },
       {%- endfor -%}
     {%- endfor -%}
     {%- for member in site.data.alumni_members -%}
@@ -84,16 +39,10 @@
     {%- endfor %}
   ];
 
-  if (!teamLocations.length) {
-    // Empty state: no member has a home location listed yet.
-    document.getElementById('um-map-card').hidden = true;
-    document.getElementById('um-map-empty').hidden = false;
-    return;
-  }
+  if (!teamLocations.length) return;
 
   // scrollWheelZoom stays off so scrolling the page past the map on a
-  // trackpad or touchscreen is not captured as a map zoom (scroll trap,
-  // originally fixed in the A6 review pass).
+  // trackpad or touchscreen is not captured as a map zoom.
   var map = L.map('team-map', {
     scrollWheelZoom: false,
     minZoom: 2,
@@ -127,23 +76,21 @@
     var variant = loc.hasCurrent ? 'current' : 'alumni';
     var count = loc.members.length;
     var icon = L.divIcon({
-      className: 'um-map-marker',
-      html: '<span class="um-map-dot um-map-dot--' + variant + '">' + (count > 1 ? count : '') + '</span>',
+      className: '',
+      html: '<span class="map-dot map-dot--' + variant + '">' + (count > 1 ? count : '') + '</span>',
       iconSize: [28, 28],
       iconAnchor: [14, 14],
       popupAnchor: [0, -16]
     });
     var rows = loc.members.map(function (m) {
-      return '<li><span class="um-map-popup__name">' + m.name + '</span>' +
-        (m.role ? '<span class="um-map-popup__role um-map-popup__role--' + (m.current ? 'current' : 'alumni') + '">' + m.role + '</span>' : '') +
-        '</li>';
+      return '<li>' + m.name + (m.role ? ', ' + m.role : '') + '</li>';
     }).join('');
     L.marker([loc.lat, loc.lng], {
       icon: icon,
       title: loc.country + ' (' + count + (count === 1 ? ' member)' : ' members)'),
       riseOnHover: true
     })
-      .bindPopup('<div class="um-map-popup"><h5>' + loc.country + '</h5><ul>' + rows + '</ul></div>')
+      .bindPopup('<strong>' + loc.country + '</strong><ul class="map-popup">' + rows + '</ul>')
       .addTo(map);
     bounds.push([loc.lat, loc.lng]);
   });

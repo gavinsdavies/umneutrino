@@ -1,0 +1,20 @@
+---
+layout: page
+---
+{%- assign pi = site.data.team_members | where: "group", page.group | where: "role", "faculty" | first -%}
+{%- assign members = site.data.team_members | where: "group", page.group | where_exp: "m", "m.role != 'faculty'" -%}
+<div class="lead-person">
+{%- if pi.photo %}
+<img src="{{ '/assets/images/teampic/' | append: pi.photo | relative_url }}" alt="{{ pi.name }}">
+{%- endif %}
+<div>
+<h1>{{ page.title }}</h1>
+<p>Led by {{ pi.name }}, {{ pi.position }}</p>
+{% include person-links.html member=pi %}
+</div>
+</div>
+{{ content }}
+{% if members.size > 0 %}
+<h2>Members</h2>
+<p>{% for m in members %}{{ m.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}. Roles, dates and alumni are on the <a href="{{ '/team/' | relative_url }}">People</a> page.</p>
+{% endif %}

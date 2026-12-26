@@ -1,29 +1,14 @@
-<div id="footer" class="card">
-  <div class="card-footer">
-	<div class="container-fluid">
-	  <div class="row">
-		<div class="col-sm-4">
-			<p>We are part of the <a href="https://www.physics.olemiss.edu">Department of Physics & Astronomy</a> at the<a href="https://www.olemiss.edu"> University of Mississippi (UM)</a>.</p>
-			<p></p><a href="https://github.com/gavinsdavies/umneutrino">Made with <span class="text-danger">❤</span></a>.<br />
-			<a href="https://jekyllrb.com">Jekyll</a> powered.</p>
-		</div>
-		<div class="col-sm-4">
-		  Funding:<br />
-      	  - Grant from the <a href="https://energy.gov">U.S. DOE</a><br />
-		</div>
-		<div class="col-sm-4">
-		  Contact:<br />
-		  The University of Mississippi<br />
-		  222 Lewis Hall<br />
-		  University, MS 38677<br />
-		  USA <br />
-            (<a href="https://maps.app.goo.gl/izxbpDk5q8pnS4QRA">Maps</a>)
-		</div>
-	  </div>
-	  <p class="text-center">&copy; {{ 'now' | date: "%Y" }} UM Neutrino group.</p>
-	  </div>
-	</div>
+<footer class="site-footer">
+  <div class="container footer-row">
+    <div>
+      <p><a href="https://olemiss.edu/departments/libarts/physics-and-astronomy/">Department of Physics &amp; Astronomy</a>, University of Mississippi</p>
+      <p>222 Lewis Hall, University, MS 38677, USA (<a href="https://maps.app.goo.gl/izxbpDk5q8pnS4QRA">map</a>)</p>
+      <p><a href="{{ '/aboutwebsite.html' | relative_url }}">About this website</a></p>
+    </div>
+    <div class="footer-logos">
+      <img src="{{ '/assets/images/logopic/University_of_Mississippi_logo.png' | relative_url }}" alt="University of Mississippi">
+      <img src="{{ '/assets/images/logopic/DOE.png' | relative_url }}" alt="Supported by the U.S. Department of Energy">
+      <img src="{{ '/assets/images/logopic/MESH.png' | relative_url }}" alt="Mississippi EPSCoR Scientific Hub (MESH)">
+    </div>
   </div>
-
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</footer>

@@ -1,0 +1,6 @@
+<nav class="tabs" aria-label="Research">
+<a href="{{ '/research/' | relative_url }}"{% unless page.group %} aria-current="page"{% endunless %}>Experiments</a>
+{% for group in site.data.groups -%}
+<a href="{{ '/research/' | append: group.key | append: '/' | relative_url }}"{% if page.group == group.key %} aria-current="page"{% endif %}>{{ group.name | remove: " group" }}<span class="tab-suffix"> group</span></a>
+{% endfor -%}
+</nav>

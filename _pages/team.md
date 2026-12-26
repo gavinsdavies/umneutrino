@@ -1,56 +1,35 @@
 ---
-title: "UM Neutrino - Team"
-layout: gridlay
-excerpt: "UM Neutrino: Team members"
+title: People
+layout: page
+description: Faculty, postdocs, students and alumni of the neutrino groups at the University of Mississippi.
 permalink: /team/
-custom_title_enabled: true 
-custom_title_value: UM Neutrino @ University of Mississippi
 ---
+# People
 
-# Group Members
+{% include people.html role="faculty" %}
 
- **We are  looking for new PhD students, Postdocs, and Master students to join the team** [(see openings)]({{ site.url }}{{ site.baseurl }}/vacancies) **!**
+The postdocs, students and alumni below are in the [Davies group]({{ '/research/davies/' | relative_url }}).
+{: .mt-5 .mb-0}
 
+## Postdocs
+{: .mt-4}
 
-Jump to [global reach](#global-reach), [principal investigator](#principal-investigator), [postdoctoral researchers](#postdoctoral-researchers), [graduate students](#graduate-students), [undergraduate researchers](#undergraduate-researchers), [alumni](#alumni), [high school visitors](#high-school-visitors).
+{% include people.html role="postdoc" %}
 
-{% include team-map.html %}
+## Graduate students
 
-{%- assign um_pi = site.data.team_members | where: "role", "pi" | first %}
+{% include people.html role="grad" %}
 
-<a id="principal-investigator"></a>
-## Principal Investigator
+## Undergraduates
 
-{% include team-pi-banner.html member=um_pi %}
+{% include people.html role="undergrad" %}
 
-<a id="postdoctoral-researchers"></a>
-## Postdoctoral Researchers
+## Alumni
 
-{% include team-section.html members=site.data.team_members role="postdoc" %}
+{% include alumni-table.html %}
 
-<a id="graduate-students"></a>
-## Graduate Students
-
-{% include team-section.html members=site.data.team_members role="grad" %}
-
-<a id="undergraduate-researchers"></a>
-## Undergraduate Researchers
-
-{% include team-section.html members=site.data.team_members role="undergrad" %}
-
-<a id="alumni"></a>
-## Alumni - Ph.D.
-
-{% include alumni-table.html members=site.data.alumni_members %}
-
-## Alumni - M.Sc.
-
-{% include alumni-table.html members=site.data.alumni_msc %}
-
-## Alumni - B.Sc.
-
-{% include alumni-table.html members=site.data.alumni_bsc %}
-
-## High School Visitors
+## High school visitors
 
 <ul>{% for member in site.data.alumni_visitors %}<li>{{ member.name }}</li>{% endfor %}</ul>
+
+{% include team-map.html %}

@@ -1,0 +1,13 @@
+# One entry per faculty group. Each has a tab at /research/<key>/ (see _pages/)
+# and its people carry `group: <key>` in team_members.yml.
+- key: davies
+  name: Davies group
+  summary: Long-baseline oscillations with NOvA and DUNE, hadron production with EMPHATIC, and the software that will process DUNE's data.
+
+- key: deholton
+  name: DeHolton group
+  summary: Atmospheric neutrino oscillations with the IceCube Neutrino Observatory at the South Pole, and machine learning to reconstruct its events.
+
+- key: quinn
+  name: Quinn group
+  summary: Testing the electronics that will run inside DUNE's liquid argon, and searching Muon g-2 data for dark matter and broken symmetries.

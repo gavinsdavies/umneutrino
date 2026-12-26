@@ -1,117 +1,122 @@
-# TODO(Gavin): confirm/adjust exact dates below before publishing -- placeholders
-# use "Summer 2026" or approximate start dates from the CV.
+# Newest first. Dates are shown as written.
+# category: team, milestone, publication, software or event.
+# Optional: description, link.
+# TODO(Gavin): items dated only "2026" or "Summer 2026" still need exact dates.
 
-- date: 17th July 2026
+- date: 21 December 2026
+  category: software
+  title: nuosclab 1.1.0 released
+  description: The neutrino oscillation explorer now runs in the browser with nothing to install.
+  link: https://gavinsdavies.github.io/nuosclab/
+
+- date: 26 October 2026
+  category: milestone
+  title: $2.6 million from the U.S. Department of Energy
+  description: The four-year grant to Breese Quinn, Jake Bennett and Gavin Davies supports high energy physics at the university, including work on DUNE.
+  link: https://olemiss.edu/news/2026/10/researchers-use-2.6m-grant-to-probe-mysteries-of-universe/index.html
+
+- date: 17 July 2026
   category: event
-  title: EPIC Summer School wraps up
-  description: The inaugural EPIC (Exploring particle Physics Integrated with Computing) Summer School ran July 13-17, 2026 at Ole Miss, supported by the Mississippi EPSCoR Scientific Hub (MESH). See the <a href="https://olemiss-physics.github.io/epic-summer-2026/">school website</a> and <a href="https://github.com/olemiss-physics/epic-summer-2026">site repository</a>; curriculum notebooks are developed in the <a href="https://github.com/gavinsdavies/MESH">MESH repository</a>.
+  title: First EPIC Summer School
+  description: High school and undergraduate students spent a week on particle physics and computing at Ole Miss, supported by the Mississippi EPSCoR Scientific Hub (MESH).
+  link: https://olemiss-physics.github.io/epic-summer-2026/
+
+- date: 11 May 2026
+  category: milestone
+  title: Breakthrough Prize for Muon g-2
+  description: Breese Quinn and Ole Miss colleagues share the 2026 Breakthrough Prize in Fundamental Physics with the Muon g-2 collaborations.
+  link: https://olemiss.edu/news/2026/05/ole-miss-researchers-recognized-with-breakthrough-prize/index.html
 
 - date: Summer 2026
   category: team
-  title: Welcome Samantha Reyes and Chad Byrd!
-  description: Samantha and Chad join as undergraduate researchers working on MicroBooNE/DUNE machine learning.
+  title: Samantha Reyes and Chad Byrd join
+  description: Undergraduate researchers working on machine learning for MicroBooNE and DUNE.
 
-- date: 2026
+- date: "2026"
   category: team
-  title: Welcome Dr. Daniel Souza Correia!
-  description: Daniel joins as a Postdoctoral Researcher working on DUNE.
+  title: Kayla DeHolton joins the faculty
+  description: Her group studies atmospheric neutrinos with IceCube.
+  link: https://sites.google.com/go.olemiss.edu/deholton-research-group
 
-- date: 2026
+- date: "2026"
+  category: team
+  title: Daniel Souza Correia joins
+  description: Postdoctoral researcher working on DUNE.
+
+- date: "2026"
   category: publication
-  title: Precision Measurement of Neutrino Oscillation Parameters with 10 Years of Data
-  description: NOvA publishes its ten-year neutrino oscillation parameter measurement in Physical Review Letters 136 (2026).
+  title: NOvA publishes ten years of oscillation data
+  description: Physical Review Letters 136 (2026).
+  link: https://arxiv.org/abs/2509.04361
 
-- date: 2025
+- date: "2025"
   category: publication
-  title: Joint neutrino oscillation analysis from T2K and NOvA
-  description: The first joint oscillation analysis combining T2K and NOvA data is published in Nature 646, 818 (2025).
+  title: First joint analysis from T2K and NOvA
+  description: Nature 646, 818 (2025).
+  link: https://arxiv.org/abs/2510.19888
 
-- date: 16th July 2025
+- date: 16 July 2025
   category: milestone
-  title: M.Sc. Graduation
-  description: Congratulations Ehsan Farooq on your graduation with a M.Sc. in Physics!
+  title: Ehsan Farooq graduates with an M.Sc.
 
-- date: 29th April 2025
+- date: 29 April 2025
   category: milestone
-  title: Ph.D. Graduation
-  description: Congratulations Dr. Andrew Dye on your graduation with a Ph.D. in Physics!
+  title: Andrew Dye graduates with a Ph.D.
 
-- date: 15th November 2024
+- date: 15 November 2024
   category: milestone
-  title: Ph.D. Graduation
-  description: Congratulations Dr. Luiz R. Prais on your graduation with a Ph.D. in Physics!
+  title: Luiz R. Prais graduates with a Ph.D.
 
-- date: 20th September 2024
+- date: 20 September 2024
   category: milestone
-  title: Ph.D. Prospectus Success
-  description: Congratulations Xiaoyan Huang for successfully defending your Ph.D. Prospectus.
+  title: Xiaoyan Huang defends Ph.D. prospectus
 
-- date: 15th August 2024
+- date: 15 August 2024
   category: team
-  title: Welcome Ehsan Farooq!
-  description: Ehsan joins as a prospective M.Sc. student.
+  title: Ehsan Farooq joins as an M.Sc. student
 
-- date: 1st August 2024
+- date: 1 August 2024
   category: team
-  title: Welcome Noah Knutson!
-  description: Noah joins as a prospective Ph.D. student.
+  title: Noah Knutson joins as a Ph.D. student
 
-- date: 17th May 2024
+- date: 17 May 2024
   category: milestone
-  title: Ph.D. Prospectus Success
-  description: Congratulations Bishnu Acharya for successfully defending your Ph.D. Prospectus.
+  title: Bishnu Acharya defends Ph.D. prospectus
 
-- date: 6th March 2024
+- date: 6 March 2024
   category: milestone
-  title: Ph.D. Prospectus Success
-  description: Congratulations Andrew Dye for successfully defending your Ph.D. Prospectus.
+  title: Andrew Dye defends Ph.D. prospectus
 
-- date: 11th December 2023
+- date: 11 December 2023
   category: milestone
-  title: Ph.D. Prospectus Success
-  description: Congratulations Luiz R. Prais for successfully defending your Ph.D. Prospectus.
+  title: Luiz R. Prais defends Ph.D. prospectus
 
-- date: 20th July 2023
+- date: 20 July 2023
   category: milestone
-  title: M.Sc. Graduation
-  description: Congratulations Devesh Bhattarai on your graduation with a M.Sc. in Physics!
+  title: Devesh Bhattarai graduates with an M.Sc.
 
-- date: 25th November 2022
+- date: 25 November 2022
   category: team
-  title: Welcome Xiaoyan Huang!
-  description: Xiaoyan joins as a prospective Ph.D. student.
+  title: Xiaoyan Huang joins as a Ph.D. student
 
-- date: 25th January 2021
+- date: 15 February 2021
   category: team
-  title: Welcome Jeffrey Kleykamp! 
-  description: Jeffrey joins as a Postdoc having graduated with a Ph.D. from University of Rochester.
+  title: Andrew Dye joins as a Ph.D. student
 
-- date: 15th February 2021
+- date: 1 February 2021
   category: team
-  title: Welcome Andrew Dye!
-  description: Andrew joins as a prospective Ph.D. student.
+  title: Bishnu Acharya joins as a Ph.D. student
 
-- date: 1st February 2021
+- date: 25 January 2021
   category: team
-  title: Welcome Bishnu Acharya!
-  description: Bishnu joins as a prospective Ph.D. student.
+  title: Jeffrey Kleykamp joins as a postdoc
+  description: He completed his Ph.D. at the University of Rochester.
 
-- date: 25th January 2021
+- date: 25 January 2021
   category: team
-  title: Welcome Luiz R. Prais!
-  description: Luiz joins as a prospective Ph.D. student.
+  title: Luiz R. Prais and Devesh Bhattarai join as Ph.D. students
 
-- date: 25th January 2021
-  category: team
-  title: Welcome Devesh Bhattarai!
-  description: Devesh joins as a prospective Ph.D. student.
-
-- date: 21st August 2019
+- date: 21 August 2019
   category: milestone
-  title: UM Neutrino Group Established
-  description: PI Davies joins University of Mississippi and UM Neutrino is born!
-
-# Add more news items following this format above.
-# Available categories: team, milestone, publication, award, event
-# Optional fields: link, authors, journal (see _includes/news.html /
-# news-feed.html / _pages/allnews.md for how each field is rendered).
+  title: UM Neutrino is founded
+  description: Gavin Davies joins the University of Mississippi.

@@ -1,0 +1,16 @@
+<!-- Flat markup on purpose: kramdown turns indented HTML into code blocks. -->
+<ul class="people">
+{%- assign people = site.data.team_members | where: "role", include.role -%}
+{%- for m in people %}
+<li><div>
+<h3>{{ m.name }}</h3>
+{% if include.role == "faculty" %}<p>{{ m.position }}</p>{% endif %}
+{% if m.dates %}<p class="muted">{{ m.dates }}</p>{% endif %}
+{% if m.experiments %}<p>{{ m.experiments | join: ", " }}</p>{% endif %}
+{% if include.role != "faculty" and m.education1 %}<p>{{ m.education1 }}</p>{% endif %}
+{% include person-links.html member=m %}
+</div>
+{%- if m.photo %}<img src="{{ '/assets/images/teampic/' | append: m.photo | relative_url }}" alt="{{ m.name }}">{% endif -%}
+</li>
+{%- endfor %}
+</ul>

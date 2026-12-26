@@ -1,266 +1,52 @@
 ---
 ---
-/*
-==========================================================================
-  CSS layering (read this before adding new styles)
-==========================================================================
-This stylesheet stacks three layers, compiled in this order, later rules
-win on equal specificity:
+// Bootstrap 5.3.3 is vendored in _sass/bootstrap. Brand values are set here,
+// before the import, so Bootstrap's own components pick them up. Only the
+// parts the site uses are compiled. Site components live in _sass/site.scss.
 
-  1. Vendored Bootstrap + Bootswatch Darkly (imported below). Darkly is a
-     dark theme -- but its dark defaults are NOT what actually renders on
-     most of the site (see 2).
-  2. This file's own "Colour overrides" section further down forces a
-     custom LIGHT palette on top of Darkly for body background/text,
-     headings, .card text, and the footer, using fixed hex literals (e.g.
-     body background #f5f7fa, text #172033). The site is effectively
-     light-themed by default, not dark, despite importing Darkly.
-     (A prior code review assumed this section used a Dracula palette,
-     #282A36/#f8f8f2/etc. -- those hex values don't exist anywhere in this
-     codebase; verified via full-repo grep and a compiled build in the A5/A7
-     review passes, Aug 2026.)
-  3. _sass/enhancements.scss (imported via "base" below), a separate
-     ~500-line design system built around CSS custom properties
-     (--primary-blue, --bg-white, etc.) that redefines several of
-     Bootstrap's own utility classes (.btn, .card, .badge). Since it's
-     imported after Bootstrap/Bootswatch, it usually wins on those
-     classes. This was the actual mechanism behind the badge-color bug
-     fixed in the A1 review pass, and is worth knowing about before
-     restyling .btn/.card/.badge here vs. there.
+$navy: #0d1e3a;
+$crimson: #c8102e;
+$blue: #0369a1;
+$ink: #172033;
+$ink-muted: #52606d;
+$line: #dbe2ea;
 
-No full rewrite has been attempted; this comment exists so the next person
-touching site colors/components knows which of the three layers actually
-controls what's on screen instead of re-discovering it by trial and error.
-*/
-@import "bootswatch/dist/darkly/variables";
-@import "bootstrap/bootstrap";
-@import "bootswatch/dist/darkly/bootswatch";
-@import "base";
+$primary: $crimson;
+$body-bg: #ffffff;
+$body-color: $ink;
+$link-color: $blue;
+$link-hover-color: $crimson;
+$link-decoration: underline;
+$border-color: $line;
+$border-radius: 4px;
+$headings-color: $navy;
+$headings-font-weight: 700;
+$headings-margin-bottom: .5rem;
+$h1-font-size: 2.25rem;
+$h2-font-size: 1.5rem;
+$h3-font-size: 1.125rem;
+$btn-font-weight: 600;
+$enable-smooth-scroll: false;
+$container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px);
 
-img { 
-	margin-bottom: 24px; 
-    margin-top: 17px; 
-    border-radius:2%;
-}
+@import "bootstrap/functions";
+@import "bootstrap/variables";
+@import "bootstrap/variables-dark";
+@import "bootstrap/maps";
+@import "bootstrap/mixins";
+@import "bootstrap/utilities";
+@import "bootstrap/root";
+@import "bootstrap/reboot";
+@import "bootstrap/type";
+@import "bootstrap/images";
+@import "bootstrap/containers";
+@import "bootstrap/grid";
+@import "bootstrap/tables";
+@import "bootstrap/buttons";
+@import "bootstrap/transitions";
+@import "bootstrap/nav";
+@import "bootstrap/navbar";
+@import "bootstrap/helpers/visually-hidden";
+@import "bootstrap/utilities/api";
 
-body {
-	background-color: #f5f7fa;
-	text-rendering: optimizeLegibility;
-	color: #172033;
-}
-
-.navbar {
-	position: fixed; /* Set the navbar to fixed position */
-	top: 0; /* Position the navbar at the top of the page */
-	width: 100%; /* Full width */
-	padding: 10px 20px; /* Reduces padding inside the navbar */
-	margin-bottom: 0; /* Removes any margin below the navbar */
-	background-color: #0d1e3a !important;
-}
-
-.navbar .navbar-brand,
-.navbar .nav-link {
-	color: #f8fafc;
-}
-
-.navbar .nav-link:hover,
-.navbar .nav-link.active {
-	color: #ffffff;
-}
-
-.navbar .dropdown-menu {
-	background-color: #0d1e3a;
-	border: 1px solid #1e2f4d;
-}
-
-.navbar .dropdown-item {
-	color: #f8fafc;
-}
-
-.navbar .dropdown-item:hover,
-.navbar .dropdown-item:focus {
-	background-color: #1e2f4d;
-	color: #ffffff;
-}
-
-.navbar .navbar-toggler-icon {
-	filter: invert(1);
-}
-
-h1 {
-	color: #0d1e3a
-}
-h2 {
-	color: #c8102e
-}
-h3 {
-	color: #0d1e3a
-}
-h4 {
-	color: #0284c7
-}
-h5 {
-	color: #64748b
-}
-
-figcaption {
-    text-align: right;
-    margin-top: -20px;
-    margin-bottom: 20px;
-}
-
-.pubtit {
-	font-weight: bold;
-}
-
-.container-fluid {
-  margin-right: auto;
-  margin-left: auto;
-  max-width: 1200px; /* or 950px */
-  padding-top: 0; /* Removes any padding at the top of the container */
-  margin-top: 0; /* Removes any margin at the top of the container */
-}
-
-/* Home, News */
-#newsid p {
-	text-align: left;
-}
-
-#homeidtmp h1 {
-	text-align: center;
-}
-
-#newsid img {
-	margin-top: 6px;
-	margin-bottom: 6px;
-}
-
-/* Team & Publications */
-#gridid img { margin: 16px 22px 6px 0; border-radius: 4px; box-shadow: none; }
-#homeid img { margin: 0 0 0 0; border-radius: 4px; box-shadow: none; }
-#picid img { margin: 6px 3px 60px 6px; border-radius: 4px; box-shadow: none; }
-#gridid .row { margin-bottom: 24px; }
-
-
-/* Grid overrides */
-.col-sm-1, .col-sm-2, .col-sm-3, .col-sm-5, .col-sm-6,
-.col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
-	padding-left: 16px;
-	padding-right: 16px;
-}
-
-/* Grid overrides */
-.col-sm-4 {
-	padding-left: 26px;
-	padding-right: 26px;
-}
-
-
-/* Carousel */
-
-.carousel {
-    border-radius: 3px 3px 3px 3px;
-    margin-bottom: 20px;
-    margin-top: 20px;
-    margin-left: 30px;
-    margin-right: 30px;
-}
-
-/* Colour overrides */
-.card {
-	border: 0px;
-}
-.card-footer {
-	background-color: #0d1e3a;
-}
-
-.card-footer a {
-	color: #ffffff;
-}
-
-.card p{
-	color: #3f4b5b;
-}
-
-/* Carousel overrides */
-.carousel {
-	position: relative;
-}
-.carousel-item {
-    height: 320px;
-}
-
-.carousel-indicators li {
-    width: 10px;
-    height: 10px;
-    border-radius: 100%;
-}
-.carousel-indicators {
-    bottom: -5px;
-}
-.carousel-control-prev, .carousel-control-next {
-	position: absolute;
-    top: 50%;
-    transform: TranslateY(-50%);
-}
-.carousel-control-prev {
-    right: auto;
-    left: -60px;
-}
-.carousel-control-next {
-    right: -60px;
-}
-
-.logos-container {
-	display: flex;
-    justify-content: center;
-	align-items: center;
-	margin-bottom: 15px; /* Adds spacing below the image container */
-}
-
-.logos-container figure {
-    margin: 0 30px; /* Adds spacing between images */
-}
-
-.logos-container img {
-	max-width: 100%;
-    height: auto;
-    display: block;
-}
-
-.pub-card {
-	overflow: visible; /* Or remove this if `hidden` is set */
-    display: block; /* Ensure it's a block-level container */
-}
-
-.card-image {
-    float: left; /* Floats the image to the left, allowing text to wrap around it */
-    margin-right: 15px; /* Adds space between the image and the text */
-    width: 150px; /* Sets the width of the image */
-    height: auto; /* Maintains the aspect ratio of the image */
-}
-
-.card-content {
-    overflow: hidden; /* Ensures that the content wraps around the floated image */
-}
-
-.clearfix::after {
-    content: "";
-    display: table;
-    clear: both;
-}
-
-.card-link {
-    text-decoration: none;
-    color: inherit;
-}
-  
-.card-link .card {
-    border: 1px solid #e2e8f0;
-    transition: border-color 0.2s ease;
-}
-
-.card-link .card:hover {
-    border-color: #c8102e; /* Ole Miss crimson hairline, no scale/glow */
-    cursor: pointer;
-}
+@import "site";
