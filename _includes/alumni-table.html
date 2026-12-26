@@ -1,10 +1,9 @@
-{%- assign alumni = site.data.alumni_members | concat: site.data.alumni_msc | concat: site.data.alumni_bsc -%}
 <div class="table-scroll" markdown="0">
 <table class="table">
-<thead><tr><th>Name</th><th>Degree</th><th>Graduated</th><th>Next position</th><th>Experiment</th></tr></thead>
+<thead><tr><th>Name</th><th>Role</th><th>Left</th><th>Next position</th><th>Experiments</th></tr></thead>
 <tbody>
-{%- for m in alumni %}
-<tr><td class="text-nowrap">{{ m.name }}</td><td class="text-nowrap">{{ m.info | split: "," | first }}</td><td class="text-nowrap">{{ m.graduated }}</td><td>{{ m.current_position }}</td><td>{{ m.experiments | join: ", " }}</td></tr>
+{%- for m in site.data.alumni %}
+<tr><td class="text-nowrap">{{ m.name }}</td><td class="text-nowrap">{{ m.position }}</td><td class="text-nowrap">{{ m.left }}</td><td>{{ m.next }}</td><td>{{ m.experiments | join: ", " }}</td></tr>
 {%- endfor %}
 </tbody>
 </table>

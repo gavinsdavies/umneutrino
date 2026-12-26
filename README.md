@@ -77,7 +77,7 @@ clear `_site/` and `.jekyll-cache` before rebuilding.
 | To change | Edit |
 |---|---|
 | People (current) | `_data/team_members.yml` |
-| Alumni | `_data/alumni_*.yml` |
+| Alumni | `_data/alumni.yml`, `_data/alumni_visitors.yml` |
 | Research groups and their tabs | `_data/groups.yml`, and one page each in `_pages/` |
 | Experiments | `_data/research.yml`, and one page each in `_pages/` |
 | Software and tutorials | `_data/software.yml` |

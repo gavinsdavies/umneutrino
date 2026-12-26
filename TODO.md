@@ -8,5 +8,4 @@
       put them back in the menu.
 - [ ] Confirm exact dates for the 2026 news items, and Suyog Badal's start date
       (May 2024 or summer 2025).
-- [ ] Move Jake Bass (June to July 2026) to a list of past members.
 - [ ] Check the outreach events, which were drafted from CV entries.

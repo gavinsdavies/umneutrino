@@ -22,19 +22,9 @@
     { lat: {{ coord.lat }}, lng: {{ coord.lng }}, name: {{ member.name | jsonify }}, country: {{ coord.name | jsonify }}, role: {{ member.position | jsonify }}, current: true },
       {%- endfor -%}
     {%- endfor -%}
-    {%- for member in site.data.alumni_members -%}
+    {%- for member in site.data.alumni -%}
       {%- for coord in member.coordinates %}
-    { lat: {{ coord.lat }}, lng: {{ coord.lng }}, name: {{ member.name | jsonify }}, country: {{ coord.name | jsonify }}, role: "Ph.D. graduate", current: false },
-      {%- endfor -%}
-    {%- endfor -%}
-    {%- for member in site.data.alumni_msc -%}
-      {%- for coord in member.coordinates %}
-    { lat: {{ coord.lat }}, lng: {{ coord.lng }}, name: {{ member.name | jsonify }}, country: {{ coord.name | jsonify }}, role: "M.Sc. graduate", current: false },
-      {%- endfor -%}
-    {%- endfor -%}
-    {%- for member in site.data.alumni_bsc -%}
-      {%- for coord in member.coordinates %}
-    { lat: {{ coord.lat }}, lng: {{ coord.lng }}, name: {{ member.name | jsonify }}, country: {{ coord.name | jsonify }}, role: "B.Sc. graduate", current: false },
+    { lat: {{ coord.lat }}, lng: {{ coord.lng }}, name: {{ member.name | jsonify }}, country: {{ coord.name | jsonify }}, role: {{ member.position | jsonify }}, current: false },
       {%- endfor -%}
     {%- endfor %}
   ];

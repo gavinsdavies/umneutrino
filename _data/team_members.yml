@@ -42,21 +42,6 @@
     - DUNE
     - Muon g-2
 
-- name: Dr. Jeffrey Kleykamp
-  photo: Jeffrey.jpg
-  position: Postdoc
-  dates: Since May 2021
-  role: postdoc
-  group: davies
-  email: jeffrey.kleykamp@gmail.com
-  coordinates:
-    - {lat: 37.1, lng: -95.7, name: "United States"}
-    - {lat: 49.8, lng: 6.1, name: "Luxembourg"}
-  education1: Ph.D., University of Rochester
-  experiments:
-    - NOvA
-    - DUNE
-
 - name: Dr. Daniel Souza Correia
   position: Postdoc
   dates: Since 2026
@@ -111,31 +96,3 @@
   experiments:
     - NOvA
     - DUNE
-
-- name: Samantha Reyes
-  position: Undergraduate researcher
-  dates: Since summer 2026
-  role: undergrad
-  group: davies
-  coordinates:
-    - {lat: 37.1, lng: -95.7, name: "United States"}
-  experiments:
-    - DUNE
-
-- name: Chad Byrd
-  position: Undergraduate researcher
-  dates: Since summer 2026
-  role: undergrad
-  group: davies
-  coordinates:
-    - {lat: 37.1, lng: -95.7, name: "United States"}
-  experiments:
-    - DUNE
-
-- name: Jake Bass
-  position: Undergraduate researcher
-  dates: June to July 2026
-  role: undergrad
-  group: davies
-  coordinates:
-    - {lat: 37.1, lng: -95.7, name: "United States"}
