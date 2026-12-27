@@ -1,5 +1,5 @@
 ---
-title: Home
+title: Neutrino physics at the University of Mississippi
 layout: default
 description: Three research groups at the University of Mississippi studying neutrinos with NOvA, DUNE, EMPHATIC and IceCube.
 permalink: /

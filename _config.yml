@@ -17,8 +17,6 @@ keywords: "neutrino, physics, NOvA, DUNE, EMPHATIC, IceCube, particle physics"
 timezone: "America/Chicago"
 
 # Preview shown when a page is shared. A page can set its own `image`.
-twitter:
-  card: summary_large_image
 defaults:
   - scope:
       path: ""
