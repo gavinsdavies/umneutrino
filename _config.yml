@@ -16,6 +16,19 @@ author: "Dr. Gavin S. Davies"
 keywords: "neutrino, physics, NOvA, DUNE, EMPHATIC, IceCube, particle physics"
 timezone: "America/Chicago"
 
+# Preview shown when a page is shared. A page can set its own `image`.
+twitter:
+  card: summary_large_image
+defaults:
+  - scope:
+      path: ""
+    values:
+      image:
+        path: /assets/images/share-card.png
+        width: 1200
+        height: 630
+        alt: Neutrino physics at the University of Mississippi
+
 include:
   - _pages
 
