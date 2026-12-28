@@ -78,3 +78,5 @@
   left: Summer 2026
   coordinates:
     - {lat: 37.1, lng: -95.7, name: "United States"}
+  experiments:
+    - Cloud chamber

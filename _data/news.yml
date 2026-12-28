@@ -5,8 +5,8 @@
 
 - date: 21 December 2026
   category: software
-  title: nuosclab 1.1.0 released
-  description: The neutrino oscillation explorer now runs in the browser with nothing to install.
+  title: nuosclab runs in the browser
+  description: The neutrino oscillation explorer now works on the web with nothing to install.
   link: https://gavinsdavies.github.io/nuosclab/
 
 - date: 26 October 2026
@@ -99,6 +99,11 @@
   category: team
   title: Xiaoyan Huang joins as a Ph.D. student
 
+- date: 17 May 2021
+  category: team
+  title: Jeffrey Kleykamp joins as a postdoc
+  description: He completed his Ph.D. at the University of Rochester.
+
 - date: 15 February 2021
   category: team
   title: Andrew Dye joins as a Ph.D. student
@@ -106,11 +111,6 @@
 - date: 1 February 2021
   category: team
   title: Bishnu Acharya joins as a Ph.D. student
-
-- date: 25 January 2021
-  category: team
-  title: Jeffrey Kleykamp joins as a postdoc
-  description: He completed his Ph.D. at the University of Rochester.
 
 - date: 25 January 2021
   category: team
